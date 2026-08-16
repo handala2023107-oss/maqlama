@@ -35,12 +35,17 @@
     return b;
   }
 
+  // window.addEventListener('beforeinstallprompt', (e) => {
+  //   e.preventDefault();
+  //   deferredPrompt = e;
+  //   const b = createBtn();
+  //   b.style.display = 'inline-flex';
+  // });
+
   window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    const b = createBtn();
-    b.style.display = 'inline-flex';
-  });
+  e.preventDefault();
+  deferredPrompt = null;
+});
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
